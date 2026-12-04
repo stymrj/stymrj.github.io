@@ -265,7 +265,7 @@
   @media (max-width:900px){
     .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
     nav.wrap{position:relative}
-    .nav-links{position:absolute;top:66px;left:0;right:0;flex-direction:column;display:none;border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);background:#fff;padding:8px}
+    .nav-links{position:absolute;top:66px;left:0;right:0;flex-direction:column;display:none;border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);background:#fff;padding:8px;max-height:calc(100vh - 96px);overflow-y:auto;flex-wrap:nowrap}
     .nav-links.open{display:flex;animation:drop .22s ease both}
     .nav-links a{padding:12px 14px}
     .hamburger{display:flex}
