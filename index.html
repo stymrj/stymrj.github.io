@@ -104,6 +104,7 @@
   @keyframes rise{to{opacity:1;transform:none}}
   .hero h1 em{position:relative;background:linear-gradient(90deg,#2f56d8,#5b7cf0 50%,#2f56d8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--primary);animation:sheen 6s linear infinite}
   .hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:.09em;border-radius:99px;background:var(--primary);opacity:.28;transform:scaleX(0);transform-origin:0 50%;animation:underline .8s var(--ease) 1s forwards}
+  .hero h1 em.w{animation:rise .7s var(--ease) forwards,sheen 6s linear infinite;animation-delay:calc(var(--i)*70ms + 120ms),0s}
   @keyframes sheen{to{background-position:-200% 0}}
   @keyframes underline{to{transform:scaleX(1)}}
   .lead{margin-top:24px;font-size:1.14rem;color:var(--d-muted);max-width:35rem}
@@ -623,6 +624,7 @@
   var headline = document.getElementById('headline'), wi = 0;
   if (!calm) (function split(node) {
     Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+      if (n.nodeName === 'EM') { n.className = 'w'; n.style.setProperty('--i', wi++); return; }
       if (n.nodeType !== 3) return split(n);
       var frag = document.createDocumentFragment();
       n.textContent.split(/(\s+)/).forEach(function (part) {
