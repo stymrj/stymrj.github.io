@@ -255,20 +255,26 @@
   .contact-big .btn:hover{transform:translateY(-2px)}
   .contact-tile a{transition:color .2s}.contact-tile a:hover{color:var(--violet)}
   footer{border-top:1px solid var(--border);color:var(--muted)}
-  #top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;color:#fff;font-size:1.1rem;background:var(--grad);box-shadow:0 14px 28px -12px rgb(124 58 237/.9);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s;z-index:40}
-  #top.show{opacity:1;transform:none;pointer-events:auto}
+  #top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;color:#fff;font-size:1.1rem;background:var(--grad);box-shadow:0 14px 28px -12px rgb(124 58 237/.9);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s;z-index:40}
+  #top.show{opacity:1;visibility:visible;transform:none}
 
   .reveal{transform:translateY(26px) scale(.985);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s;transition-delay:var(--d,0ms)}
   .reveal.visible{transition-delay:var(--d,0ms),var(--d,0ms),0ms,0ms}
   .tile.reveal.visible:hover{transform:translateY(-6px);transition-delay:0ms}
 
-  @media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:900px){
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    nav.wrap{position:relative}
+    .nav-links{position:absolute;top:66px;left:0;right:0;flex-direction:column;display:none;border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);background:#fff;padding:8px}
+    .nav-links.open{display:flex;animation:drop .22s ease both}
+    .nav-links a{padding:12px 14px}
+    .hamburger{display:flex}
+    .nav-cta{margin-left:auto;margin-right:8px}
+  }
+  @keyframes drop{from{opacity:0;transform:translateY(-8px)}}
   @media (max-width:640px){
     header{top:8px;padding:0 10px}
-    nav.wrap{border-radius:22px;position:relative}
-    .nav-links{top:66px;border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);background:#fff;padding:8px}
-    .nav-links.open{animation:drop .22s ease both}
-    @keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+    nav.wrap{border-radius:22px}
     .section-head .kicker{display:none}
     .tile{padding:20px}
     .stats{gap:10px}.stat{padding:16px 8px}
@@ -613,6 +619,7 @@
     sections.forEach(function (section) {
       if (window.pageYOffset >= section.offsetTop - 120) current = section.getAttribute('id');
     });
+    if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1].getAttribute('id');
     navItems.forEach(function (item) {
       item.classList.toggle('active', item.getAttribute('href').slice(1) === current);
     });
@@ -648,9 +655,11 @@
   }
   window.addEventListener('scroll', onProgress, { passive: true });
   onProgress();
-  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  topBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    document.querySelector('.logo').focus({ preventScroll: true });
+  });
 
   // Typed roles
   var roles = ['Software Developer — AI Projects', 'MERN Full-Stack Engineer', 'DevOps & AWS Builder', 'Technical Author'];
