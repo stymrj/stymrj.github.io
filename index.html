@@ -78,12 +78,17 @@
 
   /* hero */
   .hero{padding:64px 0 28px;overflow:hidden;overflow:clip}
-  .intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:center}
-  .status{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:.8rem;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;padding:7px 14px;border-radius:999px}
-  .status i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
-  .intro h1{font-size:clamp(2.7rem,6.6vw,4.6rem);font-weight:800;letter-spacing:-.05em;margin-top:20px;white-space:nowrap}
-  .role{font:700 clamp(1.1rem,2.2vw,1.5rem)/1.3 'Sora',sans-serif;letter-spacing:-.02em;color:var(--primary);margin-top:12px;min-height:1.3em}
-  .caret{display:inline-block;width:2px;height:1em;background:var(--primary);margin-left:4px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+  .intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center}
+  .kicker{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-weight:600;font-size:.95rem;color:var(--muted)}
+  .kicker b{font:800 1.05rem 'Sora',sans-serif;letter-spacing:-.02em;color:var(--text)}
+  .kicker span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:#c3cad9;margin-right:12px;vertical-align:middle}
+  .intro h1{font-size:clamp(1.9rem,3.7vw,2.95rem);line-height:1.12;font-weight:800;letter-spacing:-.045em;margin-top:18px;max-width:17em;text-wrap:balance}
+  .bullets b,.facts b{color:var(--text);font-weight:700}
+  .intro h1 i{font-style:normal;white-space:nowrap}
+  .proof{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px;max-width:46rem}
+  .proof li{padding-left:14px;border-left:2px solid var(--primary);font-size:.9rem;line-height:1.5;color:var(--muted)}
+  .proof li:nth-child(2){border-color:#7c3aed}.proof li:nth-child(3){border-color:#0891b2}
+  .proof b{display:block;font:700 .95rem 'Sora',sans-serif;color:var(--text);margin-bottom:3px}
   .lead{color:var(--muted);font-size:1.08rem;max-width:58ch;margin-top:18px}
   .lead b{color:var(--text);font-weight:700}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
@@ -327,7 +332,9 @@
     .intro{grid-template-columns:1fr;gap:30px;text-align:center}
     .avatar{order:-1;margin:0 auto;width:clamp(170px,46vw,230px)}
     .lead{margin-left:auto;margin-right:auto}
-    .cta-row,.meta{justify-content:center}
+    .cta-row,.meta,.kicker{justify-content:center}
+    .intro h1,.proof{margin-left:auto;margin-right:auto}
+    .proof{text-align:left}
     .contact .cta-row{justify-content:flex-start}
     .facts{grid-template-columns:1fr;gap:12px}
   }
@@ -342,7 +349,10 @@
     .timeline{padding-left:26px}
     .job::before{left:-26px}
     .hero .cta-row .btn{flex:1 1 100%;justify-content:center}
-    .intro h1{font-size:clamp(2.3rem,12.5vw,3.4rem)}
+    .intro h1{font-size:clamp(1.75rem,8vw,2.3rem)}
+    .proof{grid-template-columns:1fr;gap:14px}
+    .kicker b{flex-basis:100%}
+    .kicker span:first-of-type::before{display:none}
     .reach li{flex-direction:column;gap:2px}
     .contact{padding:26px 22px}
     footer .wrap{flex-direction:column;text-align:center;padding-right:18px}
@@ -377,13 +387,17 @@
     <div class="wrap">
       <div class="intro">
         <div>
-          <span class="status reveal"><i></i>Open to opportunities</span>
-          <h1 class="reveal" style="--d:70ms">Satyam <span>Raj</span></h1>
-          <p class="role reveal" style="--d:140ms"><span id="typed">Software Developer, AI Products</span><span class="caret"></span></p>
-          <p class="lead reveal" style="--d:210ms">I build <b>AI products that turn business knowledge into reviewed documents</b>: RAG pipelines, LLM agents and the full-stack apps and infrastructure around them. Currently at Extension Technologies, building ETPL Intelligence and Excitor KB on ERPNext.</p>
+          <p class="kicker reveal"><b>Satyam Raj</b><span>Software Developer, AI Products</span><span>Extension Technologies</span></p>
+          <h1 class="reveal" style="--d:70ms">I build AI systems that turn ERP data and client conversations into <span>requirements ready for <i>sign-off.</i></span></h1>
+          <p class="lead reveal" style="--d:140ms">I design and ship the whole path: retrieval over ERPNext and project history, LLM agents that write and cite, the React and Node.js product around them, and the Docker and CI that keep it running.</p>
+          <ul class="proof reveal" style="--d:210ms">
+            <li><b>ETPL Intelligence</b>Sales Lead to reviewed BRD, FRD and implementation plan, inside ERPNext.</li>
+            <li><b>Excitor KB</b>Hybrid-search RAG over ERP records, with a citation behind every statement.</li>
+            <li><b>Model-agnostic</b>Runs on nine hosted LLM providers, or fully local on Ollama.</li>
+          </ul>
           <div class="cta-row reveal" style="--d:280ms">
-            <a href="#projects" class="btn btn-primary">View my work</a>
-            <a href="#contact" class="btn btn-ghost">Get in touch</a>
+            <a href="#projects" class="btn btn-primary">See the case studies</a>
+            <a href="#contact" class="btn btn-ghost">Contact me</a>
           </div>
           <div class="meta reveal" style="--d:350ms">
             <span class="place">Noida, India</span>
@@ -395,10 +409,10 @@
         <div class="avatar reveal" style="--d:160ms"><img src="satyam.jpg" alt="Portrait of Satyam Raj" width="330" height="330"></div>
       </div>
       <div class="stats reveal">
-        <div class="stat c-blue"><b data-count="60" data-suffix="+">60+</b><span>DevOps interview guides published</span></div>
-        <div class="stat c-teal"><b data-count="10">10</b><span>Deal-tracker tools shipped</span></div>
-        <div class="stat c-violet"><b>Daily</b><span>AWS articles on Builder Center</span></div>
-        <div class="stat c-pink"><b data-count="9">9</b><span>Hosted LLM providers supported, plus local Ollama</span></div>
+        <div class="stat c-blue"><b data-count="2">2</b><span>AI platforms built on ERPNext</span></div>
+        <div class="stat c-teal"><b data-count="9">9</b><span>Hosted LLM providers supported, plus local Ollama</span></div>
+        <div class="stat c-violet"><b data-count="60" data-suffix="+">60+</b><span>Open-source DevOps guides published</span></div>
+        <div class="stat c-pink"><b>Daily</b><span>AWS articles on Builder Center</span></div>
       </div>
       <div class="marquee reveal" aria-hidden="true"><div class="track" id="track"><span>RAG</span><span>LangGraph</span><span>MCP</span><span>Qdrant</span><span>Ollama</span><span>Node.js</span><span>Express</span><span>React</span><span>Frappe / ERPNext</span><span>Python</span><span>TypeScript</span><span>Next.js</span><span>MongoDB</span><span>AWS</span><span>Docker</span><span>Kubernetes</span><span>Terraform</span><span>GitHub Actions</span><span>CI/CD</span></div></div>
     </div>
@@ -406,15 +420,15 @@
 
   <section id="about">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">01 / About</span><h2>Product engineering, <em>end to end.</em></h2><p>From the retrieval pipeline to the React screen to the deployment: I like owning a feature all the way to production.</p></div>
+      <div class="sec-head reveal"><span class="sec-num">01 / About</span><h2>AI that has to be right, <em>not just fluent.</em></h2><p>My work sits where LLMs meet business records: the output is a document someone signs, so every line has to be traceable.</p></div>
       <div class="about">
         <div class="card about-text reveal">
-          <p>I am a software developer at Extension Technologies in Noida, working on AI products. I build ETPL Intelligence and Excitor KB: platforms that read ERPNext records, meetings and project history, then write citation-backed BRDs, FRDs and implementation plans that a person reviews and approves.</p>
-          <p>My day-to-day stack is Node.js and Express services, React frontends, Frappe apps in Python, vector search with Qdrant, agent workflows with LangGraph and MCP, and models from Ollama or hosted providers, shipped with Docker and GitLab CI. I also work with MongoDB, Next.js, AWS and Terraform. Outside work I publish a hands-on AWS article every day and maintain open-source DevOps interview guides.</p>
+          <p>At Extension Technologies I own two AI platforms from architecture to deployment. Both read what a business already knows (ERPNext records, quotations, emails, meeting transcripts, past projects) and produce BRDs, FRDs and implementation plans in which each value links back to its source and a named reviewer approves each stage.</p>
+          <p>That means I work on the full system, not one layer: ingestion and hybrid retrieval, prompt and agent design, the Node.js services and React screens people use, access control mapped to ERPNext roles, and the Docker and CI pipeline that ships it. Outside work I write a hands-on AWS article every day and maintain an open-source library of DevOps interview guides.</p>
           <ul class="principles">
-            <li><span><b>Answers you can verify.</b> AI output should point back to its sources.</span></li>
-            <li><span><b>Ship, then document.</b> Working software first, with notes others can follow.</span></li>
-            <li><span><b>Learn in public.</b> Writing daily keeps my understanding honest.</span></li>
+            <li><span><b>Evidence before fluency.</b> What the client said is cited; what the model suggests is marked "to confirm".</span></li>
+            <li><span><b>A person approves.</b> Draft, review, approval. Nobody signs off their own work.</span></li>
+            <li><span><b>Built to be operated.</b> Tests, role-based access, docs and one-command deploys from day one.</span></li>
           </ul>
         </div>
         <div class="skills reveal" style="--d:90ms">
@@ -429,26 +443,26 @@
 
   <section id="experience">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">02 / Experience</span><h2>Where I <em>work.</em></h2><p>Building AI products during the day and writing about cloud infrastructure alongside.</p></div>
+      <div class="sec-head reveal"><span class="sec-num">02 / Experience</span><h2>Experience and <em>ownership.</em></h2><p>What I am responsible for, and the engineering decisions behind it.</p></div>
       <div class="timeline">
         <article class="card hov job c-violet reveal">
           <div class="job-head"><div><h3>Software Developer, AI Projects</h3><p class="org">Extension Technologies · Noida</p></div><span class="when">Present</span></div>
           <ul class="bullets">
-            <li><span>Build ETPL Intelligence, an ERPNext app that takes a sales Lead to a reviewed BRD, FRD and implementation plan.</span></li>
-            <li><span>Build Excitor KB, a RAG platform over ERPNext and project history with hybrid search in Qdrant.</span></li>
-            <li><span>Make every generated value cite its source, and separate what the client said from what the AI recommends.</span></li>
-            <li><span>Turn meeting transcripts from Google Meet, Zoom, Teams and Zoho into summaries and requirement changes.</span></li>
-            <li><span>Read ERPNext through a read-only MCP gateway, with access decided by ERPNext roles.</span></li>
-            <li><span>Ship with Docker Compose, Caddy and GitLab CI, on hosted models or fully local with Ollama.</span></li>
+            <li><span><b>Product ownership.</b> Designed and built ETPL Intelligence, which takes a sales Lead to a reviewed BRD, FRD and implementation plan inside ERPNext.</span></li>
+            <li><span><b>Retrieval.</b> Built hybrid search in Qdrant (dense plus sparse vectors, rank fusion, local reranking) with resumable indexing that skips unchanged records.</span></li>
+            <li><span><b>Trustworthy generation.</b> Every filled value carries its source and confidence; AI recommendations are drawn dashed and marked "to confirm".</span></li>
+            <li><span><b>Integrations.</b> Read-only ERPNext access over MCP, plus transcript sync from Google Meet, Zoom, Teams and Zoho Meeting.</span></li>
+            <li><span><b>Security.</b> ERPNext roles map to four app roles through a signed gateway; the browser cannot choose its own identity.</span></li>
+            <li><span><b>Quality and delivery.</b> 1,758 passing service tests, Docker Compose with Caddy, GitLab CI, and nine hosted LLM providers or local Ollama.</span></li>
           </ul>
           <div class="tags"><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">Frappe / ERPNext</span><span class="tag">RAG</span><span class="tag">LangGraph</span><span class="tag">MCP</span><span class="tag">Qdrant</span><span class="tag">Docker</span></div>
         </article>
         <article class="card hov job c-amber reveal">
           <div class="job-head"><div><h3>Technical Author</h3><p class="org">AWS Builder Center</p></div><span class="when">2026 — Present</span></div>
           <ul class="bullets">
-            <li><span>Publish a hands-on AWS article every day.</span></li>
-            <li><span>Cover services in depth, including KMS, X-Ray, IAM, ElastiCache, MSK and Cognito.</span></li>
-            <li><span>Answer readers&rsquo; technical questions on each post.</span></li>
+            <li><span><b>Cadence.</b> Publish one hands-on AWS article every day.</span></li>
+            <li><span><b>Depth.</b> Each article works through a service in practice: KMS, X-Ray, IAM, ElastiCache, MSK, Cognito.</span></li>
+            <li><span><b>Community.</b> Answer readers&rsquo; technical questions on each post.</span></li>
           </ul>
           <div class="tags"><span class="tag">AWS</span><span class="tag">Technical writing</span></div>
         </article>
@@ -458,27 +472,27 @@
 
   <section id="projects">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">03 / Projects</span><h2>Selected <em>work.</em></h2><p>Products I build at work, and things I designed and shipped on my own.</p></div>
+      <div class="sec-head reveal"><span class="sec-num">03 / Projects</span><h2>Selected <em>work.</em></h2><p>Two production AI platforms from work, then open-source projects I designed and shipped on my own.</p></div>
       <div class="work">
         <article class="card hov bar case c-violet wide reveal">
           <div class="case-top"><span class="label on">Extension Technologies · Featured</span><span class="label">2026</span></div>
           <h3>ETPL Intelligence</h3>
           <p class="sum">Turns client conversations into signed-off requirements, inside ERPNext: from a sales Lead to a reviewed BRD, FRD and implementation plan.</p>
-          <div class="facts"><div><span class="label">Problem</span><p>Writing a BRD by hand means copying facts out of CRM records, call notes and old proposals.</p></div><div><span class="label">What I built</span><p>A guided chat that reads the Lead, quotations, emails and meeting transcripts and fills each field with a cited value, plus AI-designed workflow and architecture diagrams.</p></div><div><span class="label">How it ships</span><p>A Frappe app with a React UI and a Node.js service in Docker; review and approval by a second person; exports to PDF, Word, HTML and Markdown.</p></div></div>
+          <div class="facts"><div><span class="label">Problem</span><p>Writing a BRD by hand means copying facts out of CRM records, call notes and old proposals.</p></div><div><span class="label">What I built</span><p>A guided chat that reads the Lead, quotations, emails and transcripts and fills each field with a cited value. A separate AI step designs the client&rsquo;s workflows and architecture, and the text is written from the same design.</p></div><div><span class="label">How it ships</span><p>Frappe v15 app, React 19 UI and a Node.js service in Docker. Role-gated review and approval, <b>1,758 passing tests</b>, exports to PDF, Word, HTML and Markdown.</p></div></div>
           <div class="foot"><div class="tags"><span class="tag">Frappe v15</span><span class="tag">ERPNext</span><span class="tag">Node.js</span><span class="tag">React 19</span><span class="tag">MCP</span><span class="tag">Docker</span></div><a class="link" href="https://labs.extensionerp.com/satyamraj/etpl-intelligence" target="_blank" rel="noopener">View repository <span aria-hidden="true">↗</span></a></div>
         </article>
         <article class="card hov bar case c-blue reveal" style="--d:90ms">
           <div class="case-top"><span class="label on">Extension Technologies</span><span class="label">2026</span></div>
           <h3>Excitor KB</h3>
-          <p class="sum">A RAG platform for ERPNext and project knowledge.</p>
-          <div class="facts"><div><span class="label">Problem</span><p>Project history sits in ERP records and old documents that nobody can search when writing new requirements.</p></div><div><span class="label">What I built</span><p>Dense and sparse retrieval in Qdrant, citation-backed BRD and FRD generation, a BRD analyzer that checks each requirement against ERPNext delivery evidence, and an MCP server for external assistants.</p></div></div>
+          <p class="sum">The retrieval and analysis engine: a RAG platform over ERPNext and project knowledge.</p>
+          <div class="facts"><div><span class="label">Problem</span><p>Project history sits in ERP records and old documents that nobody can search when writing new requirements.</p></div><div><span class="label">What I built</span><p>Hybrid retrieval in Qdrant with reranking, citation-backed BRD and FRD generation, an analyzer that gives each requirement a verdict against ERPNext delivery evidence, an optional Neo4j requirements graph, and an MCP server for external assistants.</p></div></div>
           <div class="foot"><div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">React</span><span class="tag">Qdrant</span><span class="tag">Ollama</span><span class="tag">LangGraph</span></div><a class="link" href="https://labs.extensionerp.com/satyamraj/excitor-kb" target="_blank" rel="noopener">View repository <span aria-hidden="true">↗</span></a></div>
         </article>
         <article class="card hov bar case c-teal reveal" style="--d:180ms">
           <div class="case-top"><span class="label on">Open source</span><span class="label">2026</span></div>
           <h3>DevOps Interview Preparation</h3>
-          <p class="sum">A growing library of deep-dive DevOps interview guides, published daily on GitHub.</p>
-          <div class="facts"><div><span class="label">Problem</span><p>Interview material for DevOps is scattered and rarely goes beyond definitions.</p></div><div><span class="label">What I built</span><p>60+ guides with labs, cheat sheets and real-world answers.</p></div><div><span class="label">Coverage</span><p>CI/CD, observability, databases, Kubernetes and more.</p></div></div>
+          <p class="sum">An open-source library of deep-dive DevOps interview guides, extended daily.</p>
+          <div class="facts"><div><span class="label">Problem</span><p>DevOps interview material is scattered and rarely goes beyond definitions.</p></div><div><span class="label">What I built</span><p>60+ guides, each with hands-on labs, cheat sheets and answers drawn from real production scenarios.</p></div><div><span class="label">Coverage</span><p>CI/CD, observability, databases, Kubernetes and more.</p></div></div>
           <div class="foot"><div class="tags"><span class="tag">DevOps</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Terraform</span></div><a class="link" href="https://github.com/stymrj/Devops-Interview-Prepration" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a></div>
         </article>
         <article class="card hov bar case c-pink reveal">
@@ -492,8 +506,8 @@
           <div class="case-top"><span class="label on">Automation</span><span class="label">Nov 2026</span></div>
           <h3>PriceDrop Hunter</h3>
           <p class="sum">Ten deal-tracker tools for Indian shopping and quick-commerce apps.</p>
-          <div class="facts"><div><span class="label">Problem</span><p>Real discounts on Amazon, Flipkart, Blinkit, Zepto and Swiggy Instamart are hard to spot and track.</p></div><div><span class="label">What I built</span><p>Trackers with fallback endpoints, a self-test, deeper scans and Telegram price-history bots.</p></div></div>
-          <div class="foot"><div class="tags"><span class="tag">JavaScript</span><span class="tag">Telegram Bot API</span></div><a class="link" href="https://github.com/stymrj/PriceDrop-Hunter" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a></div>
+          <div class="facts"><div><span class="label">Problem</span><p>Real discounts on Amazon, Flipkart, Blinkit, Zepto and Swiggy Instamart are hard to spot and track.</p></div><div><span class="label">What I built</span><p>Ten trackers that normalise unit prices, fall back to a second endpoint when an API changes, self-test against mock payloads and push price-drop alerts through Telegram bots.</p></div></div>
+          <div class="foot"><div class="tags"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">GitHub Actions</span><span class="tag">Telegram Bot API</span></div><a class="link" href="https://github.com/stymrj/PriceDrop-Hunter" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a></div>
         </article>
       </div>
       <div class="more reveal">
@@ -510,7 +524,7 @@
 
   <section id="writing">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-num">04 / Writing &amp; open source</span><h2>I learn <em>in public.</em></h2><p>Daily articles and guides, plus regular problem solving to keep fundamentals sharp.</p></div>
+      <div class="sec-head reveal"><span class="sec-num">04 / Writing &amp; open source</span><h2>Writing and <em>open source.</em></h2><p>I publish what I learn every day, and keep fundamentals sharp with regular problem solving.</p></div>
       <div class="writing">
         <article class="card hov bar c-amber reveal">
           <span class="label on">Articles</span>
@@ -549,8 +563,8 @@
     <div class="wrap">
       <div class="card contact reveal">
         <div>
-          <h2>Let&rsquo;s build something useful.</h2>
-          <p>I am open to software roles and collaborations in AI products, full-stack development and DevOps.</p>
+          <h2>Have an AI product to build or scale?</h2>
+          <p>I take on roles and projects in applied AI (RAG, agents, document automation), full-stack product engineering and DevOps.</p>
           <div class="cta-row">
             <a href="mailto:sstymrj@gmail.com" class="btn btn-primary">Email me</a>
             <a href="https://www.linkedin.com/in/stymrj" target="_blank" rel="noopener" class="btn btn-ghost">Connect on LinkedIn</a>
@@ -634,17 +648,6 @@
   } else {
     revealEls.forEach(function (el) { el.classList.add('visible'); });
   }
-
-  // Typed roles
-  var roles = ['Software Developer, AI Products', 'RAG & LLM Agent Engineer', 'Full-Stack: Node.js, React, ERPNext', 'DevOps & AWS Practitioner', 'Technical Author'];
-  var typed = document.getElementById('typed');
-  if (!calm) (function loop(r, i, del) {
-    var word = roles[r];
-    typed.textContent = word.slice(0, i);
-    if (!del && i === word.length) return setTimeout(function () { loop(r, i, true); }, 2200);
-    if (del && i === 0) return setTimeout(function () { loop((r + 1) % roles.length, 0, false); }, 300);
-    setTimeout(function () { loop(r, i + (del ? -1 : 1), del); }, del ? 26 : 58);
-  })(0, roles[0].length, false);
 
   // Count-up numbers
   if (!calm && 'IntersectionObserver' in window) {
