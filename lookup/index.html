@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pata | Free public lookups for India</title>
+<meta name="description" content="Look up an IFSC, PIN code, GSTIN, IP, domain, email domain, phone number format, IMEI, weather and more in one box. Free, no login, public data only — each result names its source.">
+<meta property="og:title" content="Pata | Free public lookups for India">
+<meta property="og:description" content="IFSC, PIN codes, GSTIN, IPs, domains, DNS and more in one box. Free, no login, public data only.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://satyamraj.in/lookup/">
+<meta name="theme-color" content="#07060d">
+<link rel="canonical" href="https://satyamraj.in/lookup/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%239b5cff'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round'%3E%3Ccircle cx='28' cy='28' r='12'/%3E%3Cpath d='m37 37 11 11'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#q">Skip to search</a>
+<div id="bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="grid"></span></div>
+
+<header>
+  <nav aria-label="Main">
+    <a class="me" href="#home"><span class="dot"></span>Pata</a>
+    <div id="links">
+      <a href="#tools">Lookups</a><a href="#stats">Stats</a><a href="#manual">Manual</a><a href="#about">About</a>
+    </div>
+    <button id="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="in">
+      <p class="pill r"><span class="live"></span>Public sources only · each result cites its source</p>
+      <h1 class="r"><span class="w">Look up</span> <span class="w grad">anything public</span></h1>
+      <p class="sub r">Paste an IFSC, PIN code, GSTIN, IP, domain or phone number. Pata works out what it is and fetches the facts — free, no login, no leaked data.</p>
+
+      <form id="form" class="ask r" novalidate>
+        <label id="kind" for="q">Detects automatically</label>
+        <div class="bar">
+          <input id="q" name="q" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-describedby="kind">
+          <button class="go" id="go" type="submit">Look up <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      <div class="tries r" id="tries"></div>
+      <div id="out" aria-live="polite"></div>
+
+      <div class="statcard glass r" id="statcard">
+        <p class="eyebrow"><span class="live"></span>Lookups in this browser</p>
+        <b class="big" id="heroCount">0</b>
+        <p class="s">Counted on your device only — what you searched for is never stored.</p>
+        <div class="mini">
+          <div><b id="mTypes">0</b><span>Lookup types</span></div>
+          <div><b id="mSources">0</b><span>Live sources</span></div>
+          <div><b>100%</b><span>Free &amp; no login</span></div>
+        </div>
+      </div>
+
+      <ul class="promises r">
+        <li><b>Public by definition</b><span>Open registries, official codes and services that publish on purpose.</span></li>
+        <li><b>Nothing leaves needlessly</b><span>Phone, IMEI, GSTIN and passwords are checked on your own device.</span></li>
+        <li><b>No people-finding</b><span>It will never turn an identifier into a private person's details.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="tools"><div class="in">
+    <p class="num-eyebrow r"><i>01</i> The lookups</p>
+    <h2 class="r"><span class="w"><span id="count"></span> lookups,</span> <span class="w grad">one box</span></h2>
+    <p class="sub r">Type into the box above and it auto-detects, or pick one here to be specific.</p>
+    <div id="groups"></div>
+  </div></section>
+
+  <section class="band" id="stats"><div class="in">
+    <p class="num-eyebrow r"><i>02</i> By the numbers</p>
+    <h2 class="r"><span class="w">Your usage,</span> <span class="w grad">in real time</span></h2>
+    <p class="sub r">Counted in this browser only. The type of lookup and the time are kept; what you searched for is not.</p>
+    <div class="tiles r">
+      <div class="panel"><p class="eyebrow">All time</p><b id="sAll">0</b><span>lookups run on this device</span></div>
+      <div class="panel"><p class="eyebrow">Today</p><b id="sDay">0</b><span>since midnight, your time</span></div>
+      <div class="panel"><p class="eyebrow">Most used</p><b id="sTop">None yet</b><span>your top lookup</span></div>
+    </div>
+    <div class="charts">
+      <figure class="panel r"><figcaption>Last 24 hours</figcaption><div class="cols" id="c24"></div></figure>
+      <figure class="panel r"><figcaption>Last 7 days</figcaption><div class="cols" id="c7"></div></figure>
+      <figure class="panel wide r"><figcaption>By type, all time</figcaption><div id="cType"></div></figure>
+    </div>
+    <button class="btn" id="wipe">Clear my stats</button>
+  </div></section>
+
+  <section class="band" id="manual"><div class="in">
+    <p class="num-eyebrow r"><i>03</i> User manual</p>
+    <h2 class="r"><span class="w">How to use</span> <span class="w grad">every lookup</span></h2>
+    <p class="sub r">What to send, what comes back, and exactly where it comes from.</p>
+    <div class="manual-wrap">
+      <aside class="index" aria-label="Jump to a lookup"><nav id="idx"></nav></aside>
+      <div class="manual-main">
+        <input id="filter" type="search" placeholder="Filter the manual — ifsc, pin, domain…" aria-label="Filter the manual">
+        <div id="man"></div>
+        <p id="none" hidden>No lookup matches that. Try a shorter word.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band" id="about"><div class="in">
+    <p class="num-eyebrow r"><i>04</i> Why it's built this way</p>
+    <h2 class="r"><span class="w">Public</span> <span class="w grad">means public</span></h2>
+    <div class="two">
+      <div class="r">
+        <p class="big-copy">Every answer comes from an open registry, an official code system, or a service that publishes the data on purpose. Each result names its source so you can check it yourself.</p>
+      </div>
+      <div class="r">
+        <h3>What Pata will not do</h3>
+        <p>It will not find the person behind a phone number, number plate, UPI ID, email or Aadhaar. Tools that do that run on leaked records, and the people in them never agreed to be in a database. Pata has no such lookup, by design.</p>
+        <h3>Worried your own details are being misused?</h3>
+        <p>See every mobile connection in your name on <a href="https://www.sancharsaathi.gov.in/" target="_blank" rel="noopener">Sanchar Saathi</a>. Report fraud at <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener">cybercrime.gov.in</a> or call 1930.</p>
+        <h3>Changelog</h3>
+        <p><time datetime="2026-12-25">25 December 2026</time> — first version. 13 lookups across India, checks, internet and places.</p>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="in">
+  <span>Built by <a href="/">Satyam Raj</a> · public data only, no login, no tracking</span>
+  <a class="go-top" href="#home">Back to top ↑</a>
+</div></footer>
+
+<div id="tip" role="presentation" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
